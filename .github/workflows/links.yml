@@ -5,9 +5,11 @@ on:
     branches: [master]
     paths:
       - README.md
+      - .github/workflows/links.yml
   pull_request:
     paths:
       - README.md
+      - .github/workflows/links.yml
   schedule:
     - cron: "0 6 * * 1"
   workflow_dispatch:
@@ -21,6 +23,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
+          # Springer returned 503 and ICERM refused connections; revisit these exclusions.
           args: >-
             --verbose
             --no-progress
@@ -28,5 +31,9 @@ jobs:
             --max-retries 2
             --accept-timeouts
             --accept 100..=103,200..=299,403,429
+            --exclude '^https://www\.springer\.com/gp/book/(9783319059563|9783662448991|9783319715063|9783642150135|9783642231742|9783319040981|9783319446820|9783540708223|9783540674085)$'
+            --exclude '^https://www\.springer\.com/journal/41468$'
+            --exclude '^https://epjdatascience\.springeropen\.com/articles/10\.1140/epjds/s13688-017-0109-5#Sec34$'
+            --exclude '^https://icerm\.brown\.edu/program/topical_workshop/tw-26-fcg$'
             README.md
           fail: true
